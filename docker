@@ -1,0 +1,266 @@
+{
+	"Id": "eaaca18b8a8b2811ac7be3d3b455611b673821c9c18162643bd0feb6e989f7eb",
+	"Created": "2026-02-06T00:21:38.579037248Z",
+	"Path": "docker-entrypoint.sh",
+	"Args": [
+		"postgres"
+	],
+	"State": {
+		"Status": "running",
+		"Running": true,
+		"Paused": false,
+		"Restarting": false,
+		"OOMKilled": false,
+		"Dead": false,
+		"Pid": 399,
+		"ExitCode": 0,
+		"Error": "",
+		"StartedAt": "2026-02-09T15:39:20.9710049Z",
+		"FinishedAt": "2026-02-09T15:39:20.1616542Z"
+	},
+	"Image": "sha256:98fe06b500b5eb29e45bf8c073eb0ca399790ce17b1d586448edc4203627d342",
+	"ResolvConfPath": "/var/lib/docker/containers/eaaca18b8a8b2811ac7be3d3b455611b673821c9c18162643bd0feb6e989f7eb/resolv.conf",
+	"HostnamePath": "/var/lib/docker/containers/eaaca18b8a8b2811ac7be3d3b455611b673821c9c18162643bd0feb6e989f7eb/hostname",
+	"HostsPath": "/var/lib/docker/containers/eaaca18b8a8b2811ac7be3d3b455611b673821c9c18162643bd0feb6e989f7eb/hosts",
+	"LogPath": "/var/lib/docker/containers/eaaca18b8a8b2811ac7be3d3b455611b673821c9c18162643bd0feb6e989f7eb/eaaca18b8a8b2811ac7be3d3b455611b673821c9c18162643bd0feb6e989f7eb-json.log",
+	"Name": "/gymtech_postgres",
+	"RestartCount": 0,
+	"Driver": "overlayfs",
+	"Platform": "linux",
+	"MountLabel": "",
+	"ProcessLabel": "",
+	"AppArmorProfile": "",
+	"ExecIDs": null,
+	"HostConfig": {
+		"Binds": [
+			"gym-tech-api_postgres_data:/var/lib/postgresql/data:rw"
+		],
+		"ContainerIDFile": "",
+		"LogConfig": {
+			"Type": "json-file",
+			"Config": {}
+		},
+		"NetworkMode": "gym-tech-api_default",
+		"PortBindings": {
+			"5432/tcp": [
+				{
+					"HostIp": "",
+					"HostPort": "5432"
+				}
+			]
+		},
+		"RestartPolicy": {
+			"Name": "always",
+			"MaximumRetryCount": 0
+		},
+		"AutoRemove": false,
+		"VolumeDriver": "",
+		"VolumesFrom": null,
+		"ConsoleSize": [
+			0,
+			0
+		],
+		"CapAdd": null,
+		"CapDrop": null,
+		"CgroupnsMode": "private",
+		"Dns": [],
+		"DnsOptions": [],
+		"DnsSearch": [],
+		"ExtraHosts": [],
+		"GroupAdd": null,
+		"IpcMode": "private",
+		"Cgroup": "",
+		"Links": null,
+		"OomScoreAdj": 0,
+		"PidMode": "",
+		"Privileged": false,
+		"PublishAllPorts": false,
+		"ReadonlyRootfs": false,
+		"SecurityOpt": null,
+		"UTSMode": "",
+		"UsernsMode": "",
+		"ShmSize": 67108864,
+		"Runtime": "runc",
+		"Isolation": "",
+		"CpuShares": 0,
+		"Memory": 0,
+		"NanoCpus": 0,
+		"CgroupParent": "",
+		"BlkioWeight": 0,
+		"BlkioWeightDevice": null,
+		"BlkioDeviceReadBps": null,
+		"BlkioDeviceWriteBps": null,
+		"BlkioDeviceReadIOps": null,
+		"BlkioDeviceWriteIOps": null,
+		"CpuPeriod": 0,
+		"CpuQuota": 0,
+		"CpuRealtimePeriod": 0,
+		"CpuRealtimeRuntime": 0,
+		"CpusetCpus": "",
+		"CpusetMems": "",
+		"Devices": null,
+		"DeviceCgroupRules": null,
+		"DeviceRequests": null,
+		"MemoryReservation": 0,
+		"MemorySwap": 0,
+		"MemorySwappiness": null,
+		"OomKillDisable": null,
+		"PidsLimit": null,
+		"Ulimits": null,
+		"CpuCount": 0,
+		"CpuPercent": 0,
+		"IOMaximumIOps": 0,
+		"IOMaximumBandwidth": 0,
+		"MaskedPaths": [
+			"/proc/acpi",
+			"/proc/asound",
+			"/proc/interrupts",
+			"/proc/kcore",
+			"/proc/keys",
+			"/proc/latency_stats",
+			"/proc/sched_debug",
+			"/proc/scsi",
+			"/proc/timer_list",
+			"/proc/timer_stats",
+			"/sys/devices/virtual/powercap",
+			"/sys/firmware"
+		],
+		"ReadonlyPaths": [
+			"/proc/bus",
+			"/proc/fs",
+			"/proc/irq",
+			"/proc/sys",
+			"/proc/sysrq-trigger"
+		]
+	},
+	"Storage": {
+		"RootFS": {
+			"Snapshot": {
+				"Name": "overlayfs"
+			}
+		}
+	},
+	"Mounts": [
+		{
+			"Type": "volume",
+			"Name": "gym-tech-api_postgres_data",
+			"Source": "/var/lib/docker/volumes/gym-tech-api_postgres_data/_data",
+			"Destination": "/var/lib/postgresql/data",
+			"Driver": "local",
+			"Mode": "rw",
+			"RW": true,
+			"Propagation": ""
+		}
+	],
+	"Config": {
+		"Hostname": "eaaca18b8a8b",
+		"Domainname": "",
+		"User": "",
+		"AttachStdin": false,
+		"AttachStdout": true,
+		"AttachStderr": true,
+		"ExposedPorts": {
+			"5432/tcp": {}
+		},
+		"Tty": false,
+		"OpenStdin": false,
+		"StdinOnce": false,
+		"Env": [
+			"POSTGRES_DB=gymtech_db",
+			"POSTGRES_USER=gymtech",
+			"POSTGRES_PASSWORD=gymtech",
+			"PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/15/bin",
+			"GOSU_VERSION=1.19",
+			"LANG=en_US.utf8",
+			"PG_MAJOR=15",
+			"PG_VERSION=15.15-1.pgdg13+1",
+			"PGDATA=/var/lib/postgresql/data"
+		],
+		"Cmd": [
+			"postgres"
+		],
+		"Image": "postgres:15",
+		"Volumes": {
+			"/var/lib/postgresql/data": {}
+		},
+		"WorkingDir": "",
+		"Entrypoint": [
+			"docker-entrypoint.sh"
+		],
+		"Labels": {
+			"com.docker.compose.config-hash": "ac1a0baa014eb45eaebe107ad779e7978ba7da5a9e117edae342aeaf6405a86f",
+			"com.docker.compose.container-number": "1",
+			"com.docker.compose.depends_on": "",
+			"com.docker.compose.image": "sha256:98fe06b500b5eb29e45bf8c073eb0ca399790ce17b1d586448edc4203627d342",
+			"com.docker.compose.oneoff": "False",
+			"com.docker.compose.project": "gym-tech-api",
+			"com.docker.compose.project.config_files": "C:\\Users\\Usuario\\gym-tech-api\\docker-compose.yml",
+			"com.docker.compose.project.working_dir": "C:\\Users\\Usuario\\gym-tech-api",
+			"com.docker.compose.service": "db",
+			"com.docker.compose.version": "5.0.2"
+		},
+		"StopSignal": "SIGINT",
+		"StopTimeout": 1
+	},
+	"NetworkSettings": {
+		"SandboxID": "ccda350c7f1aff7b8d2dc417250390fccfbadee6093752e8c7fe391d299ffa48",
+		"SandboxKey": "/var/run/docker/netns/ccda350c7f1a",
+		"Ports": {
+			"5432/tcp": [
+				{
+					"HostIp": "0.0.0.0",
+					"HostPort": "5432"
+				},
+				{
+					"HostIp": "::",
+					"HostPort": "5432"
+				}
+			]
+		},
+		"Networks": {
+			"gym-tech-api_default": {
+				"IPAMConfig": null,
+				"Links": null,
+				"Aliases": [
+					"gymtech_postgres",
+					"db"
+				],
+				"DriverOpts": null,
+				"GwPriority": 0,
+				"NetworkID": "35e4d6778cdad8e3643c4407a2c53759883bfde767f6e2c0bd011bbe7ab0088d",
+				"EndpointID": "14dfb31ee3edd233be3e7c2e6d78bea16f5f61df99225043f63a2ce05b106085",
+				"Gateway": "172.18.0.1",
+				"IPAddress": "172.18.0.2",
+				"MacAddress": "de:93:c9:f1:bf:8c",
+				"IPPrefixLen": 16,
+				"IPv6Gateway": "",
+				"GlobalIPv6Address": "",
+				"GlobalIPv6PrefixLen": 0,
+				"DNSNames": [
+					"gymtech_postgres",
+					"db",
+					"eaaca18b8a8b"
+				]
+			}
+		}
+	},
+	"ImageManifestDescriptor": {
+		"mediaType": "application/vnd.oci.image.manifest.v1+json",
+		"digest": "sha256:319d80173bac37dcf57c68cdae5040a054f8c0146d7521c663d3723cd09efb0b",
+		"size": 3627,
+		"annotations": {
+			"com.docker.official-images.bashbrew.arch": "amd64",
+			"org.opencontainers.image.base.digest": "sha256:346fa035ca82052ce8ec3ddb9df460b255507acdeb1dc880a8b6930e778a553c",
+			"org.opencontainers.image.base.name": "debian:trixie-slim",
+			"org.opencontainers.image.created": "2026-02-03T02:39:07Z",
+			"org.opencontainers.image.revision": "2925b19f45ceeb8ab8488eec226f2736abf297e1",
+			"org.opencontainers.image.source": "https://github.com/docker-library/postgres.git#2925b19f45ceeb8ab8488eec226f2736abf297e1:15/trixie",
+			"org.opencontainers.image.url": "https://hub.docker.com/_/postgres",
+			"org.opencontainers.image.version": "15.15"
+		},
+		"platform": {
+			"architecture": "amd64",
+			"os": "linux"
+		}
+	}
+}
