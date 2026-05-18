@@ -1,45 +1,45 @@
 import {
   Controller,
+  Get,
   Post,
   Delete,
-  Get,
-  Param,
   Req,
+  Body,
+  Param,
   UseGuards,
-
-  
 } from '@nestjs/common';
 import { ReservationsService } from './reservations.service';
 import { JwtAuthGuard } from '../auth/jwt-auth/jwt-auth.guard';
+import { Request } from 'express';
+
+interface RequestWithUser extends Request {
+  user: {
+    id: number;
+  };
+}
 
 @Controller('reservations')
-@UseGuards(JwtAuthGuard)
 export class ReservationsController {
-  constructor(
-    private readonly reservationsService: ReservationsService,
-  ) {}
+  constructor(private service: ReservationsService) {}
 
-  // Crear reserva
-  @Post(':classId')
-  create(@Param('classId') classId: string, @Req() req) {
-    return this.reservationsService.createReservation(
-      req.user.id,
-      classId,
-    );
-  }
-
-  // Mis reservas
+  @UseGuards(JwtAuthGuard)
   @Get('me')
-  getMyReservations(@Req() req) {
-    return this.reservationsService.getMyReservations(req.user.id);
+  getMy(@Req() req: RequestWithUser) {
+    return this.service.getByUser(req.user.id);
   }
 
-  // Cancelar reserva
+  @UseGuards(JwtAuthGuard)
+  @Post()
+  create(
+    @Req() req: RequestWithUser,
+    @Body() body: { classId: number },
+  ) {
+    return this.service.create(req.user.id, body.classId);
+  }
+
+  @UseGuards(JwtAuthGuard)
   @Delete(':id')
-  cancel(@Param('id') id: string, @Req() req) {
-    return this.reservationsService.cancelReservation(
-      id,
-      req.user,
-    );
+  cancel(@Req() req: RequestWithUser, @Param('id') id: string) {
+    return this.service.cancel(Number(id), req.user.id);
   }
 }

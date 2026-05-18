@@ -1,7 +1,7 @@
 {
   "compilerOptions": {
     "module": "commonjs",
-    "moduleResolution": "node",
+    
     "target": "ES2021",
     "outDir": "./dist",
     "rootDir": "./src",
@@ -10,20 +10,10 @@
     "experimentalDecorators": true,
 
     "esModuleInterop": true,
-    "allowSyntheticDefaultImports": true,
-
     "strict": true,
-    "noImplicitAny": false,
 
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-
-    "baseUrl": "./",
-    "paths": {
-      "*": ["node_modules/*"],
-      "@/*": ["src/*"]
-    }
+    "forceConsistentCasingInFileNames": true
   },
-  "include": ["src/**/*", "src/auth/auth.module.ts", "src/prisma/prisma.modules.ts"],
-  "exclude": ["node_modules", "dist"]
+  "exclude": ["node_modules", "dist", "test"]
 }

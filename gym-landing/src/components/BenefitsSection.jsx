@@ -1,58 +1,71 @@
 const benefits = [
   {
-    title: "Entrenadores Profesionales",
-    text: "Equipo certificado que te acompaña en cada etapa de tu progreso.",
+    icon: "🔑",
+    title: "Acceso con QR dinámico",
+    description:
+      "Cada socio genera su QR de acceso. Validación instantánea en recepción. Bloqueo automático ante deudas.",
+  },
+  {
     icon: "🏋️",
+    title: "Smart Training",
+    description:
+      "Coaches asignan rutinas personalizadas. Los socios registran sus cargas y superan sus marcas personales.",
   },
   {
-    title: "Planes Personalizados",
-    text: "Rutinas adaptadas a tus objetivos y condición física.",
-    icon: "📋",
+    icon: "📅",
+    title: "Agenda de clases",
+    description:
+      "Calendario semanal con control de aforo. Reservas, listas de espera y gestión de cancelaciones automática.",
   },
   {
-    title: "Clases Grupales",
-    text: "Ambiente motivador con distintas disciplinas.",
-    icon: "🤝",
+    icon: "💳",
+    title: "Cobros automáticos",
+    description:
+      "Integración con MercadoPago y Stripe. Renovaciones automáticas y alertas de vencimiento.",
   },
   {
-    title: "Equipamiento Moderno",
-    text: "Máquinas de última generación para mejores resultados.",
-    icon: "⚙️",
+    icon: "🛒",
+    title: "Punto de Venta",
+    description:
+      "Vendé suplementos y bebidas directamente desde el panel. Stock en tiempo real con alertas.",
   },
   {
-    title: "Seguimiento",
-    text: "Control de evolución y métricas de progreso.",
-    icon: "📈",
-  },
-  {
-    title: "Horarios Flexibles",
-    text: "Abrimos todos los días para adaptarnos a vos.",
-    icon: "⏱️",
+    icon: "📊",
+    title: "Analítica con Power BI",
+    description:
+      "Conectá tus datos a Power BI. Churn rate, ingresos, asistencia y más KPIs para tomar decisiones.",
   },
 ];
 
-export default function BenefitsSection() {
+const BenefitsSection = () => {
   return (
-    <section className="py-20 bg-gray-100">
-      <div className="max-w-6xl mx-auto px-6">
-        <h2 className="text-4xl font-bold text-center mb-12">
-          Beneficios de entrenar con nosotros
-        </h2>
+    <section className="bg-black text-white py-20 px-6">
+      <div className="max-w-6xl mx-auto">
+        
+        {/* TITULO */}
+        <div className="mb-12">
+          <p className="text-[#d9ff00] uppercase text-sm tracking-widest mb-3">
+            Funcionalidades
+          </p>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {benefits.map((b, i) => (
+          <h2 className="text-4xl md:text-5xl font-extrabold leading-tight">
+            TODO LO QUE <br /> NECESITÁS
+          </h2>
+        </div>
+
+        {/* GRID */}
+        <div className="grid md:grid-cols-3 border border-gray-800 rounded-xl overflow-hidden">
+          {benefits.map((item, index) => (
             <div
-              key={i}
-              className="bg-white p-6 rounded-xl shadow hover:shadow-xl transition"
+              key={index}
+              className="p-6 border border-gray-800 hover:bg-[#0f0f0f] transition"
             >
-              <div className="text-4xl mb-4">{b.icon}</div>
+              <div className="text-2xl mb-4">{item.icon}</div>
 
-              <h3 className="text-xl font-semibold mb-2">
-                {b.title}
-              </h3>
+              <h3 className="font-semibold mb-2">{item.title}</h3>
 
-              <p className="text-gray-600">
-                {b.text}
+              <p className="text-gray-400 text-sm">
+                {item.description}
               </p>
             </div>
           ))}
@@ -60,4 +73,6 @@ export default function BenefitsSection() {
       </div>
     </section>
   );
-}
+};
+
+export default BenefitsSection;

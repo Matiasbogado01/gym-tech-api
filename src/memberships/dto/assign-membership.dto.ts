@@ -1,9 +1,9 @@
-import { IsUUID } from 'class-validator';
+import { IsString } from 'class-validator';
 
 export class AssignMembershipDto {
-  @IsUUID()
+  @IsString()
   userId!: string;
 
-  @IsUUID()
+  @IsString()
   membershipId!: string;
 }

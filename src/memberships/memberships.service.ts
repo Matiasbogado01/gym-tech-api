@@ -1,42 +1,68 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateMembershipDto } from './dto/create-membership.dto';
 import { AssignMembershipDto } from './dto/assign-membership.dto';
 
 @Injectable()
 export class MembershipsService {
-  constructor(private prisma: PrismaService) {}
+  constructor(
+    private prisma: PrismaService,
+  ) {}
 
-  create(data: CreateMembershipDto) {
-    return this.prisma.membership.create({ data });
-  }
+  async create(dto: CreateMembershipDto) {
+    const endDate = new Date();
 
-  findAll() {
-    return this.prisma.membership.findMany();
-  }
+    endDate.setDate(
+      endDate.getDate() + dto.durationDays
+    );
 
-  async assignMembership(dto: AssignMembershipDto) {
-   
-    const membership = await this.prisma.membership.findUnique({
-      where: { id: dto.membershipId },
+    return this.prisma.membership.create({
+      data: {
+        name: dto.name,
+        price: dto.price,
+        durationDays: dto.durationDays,
+        userId: dto.userId,
+        endDate,
+      },
     });
+  }
 
-    if (!membership) {
-      throw new NotFoundException('Membership not found');
-    }
+  async assignMembership(
+    dto: AssignMembershipDto
+  ) {
+    const membership =
+      await this.prisma.membership.findUnique({
+        where: {
+          id: dto.membershipId,
+        },
+      });
 
-    const startDate = new Date();
+    if (!membership)
+      throw new Error(
+        'Membresía no encontrada'
+      );
 
     const endDate = new Date();
-    endDate.setDate(startDate.getDate() + membership.durationDays);
+
+    endDate.setDate(
+      endDate.getDate() +
+        membership.durationDays
+    );
 
     return this.prisma.subscription.create({
       data: {
         userId: dto.userId,
         membershipId: dto.membershipId,
-        startDate,
+        startDate: new Date(),
         endDate,
-        status: 'ACTIVE',
+      },
+    });
+  }
+
+  findAll() {
+    return this.prisma.membership.findMany({
+      include: {
+        subscriptions: true,
       },
     });
   }
